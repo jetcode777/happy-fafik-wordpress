@@ -1,0 +1,29 @@
+@use '../abstracts/colors' as c;
+.footer {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	height: 6rem;
+	width: 100%;
+	background-color: c.$fafik-green;
+    z-index: 100;
+	&__container {
+		display: flex;
+		align-items: center;
+	}
+	&__link {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-basis: 20%;
+		font-size: 2rem;
+		color: c.$fafik-white;
+		padding: 0.5rem 0;
+        text-decoration: none;
+
+		&--main {
+			font-size: 5rem;
+			color: c.$fafik-yellow;
+		}
+	}
+}

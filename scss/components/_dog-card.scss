@@ -1,0 +1,198 @@
+@use '../abstracts/colors' as c;
+@use '../abstracts/mixins' as m;
+
+.dog-cards-container {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 2rem;
+
+}
+
+.cards-header{
+	font-weight: 600;
+    font-size: 2.5rem;
+    position: absolute;
+    top: 95px;
+	left: 30px;
+	
+}
+
+
+.dog-card {
+	width: 80vw;
+	max-width: 36rem;
+	height: 60vh;
+	max-height: 52rem;
+	position: relative;
+	transition:
+		transform 0.3s ease,
+		box-shadow 0.3s ease;
+	
+
+	&__image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		transition:
+			filter 0.5s ease,
+			transform 0.5s ease;
+	}
+	&__content {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		color: c.$fafik-white;
+		background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 80%, transparent 100%);
+		padding: 0 0 5rem 1.8rem;
+		z-index: 2;
+	}
+	&__name {
+		font-size: 2.5rem;
+	}
+	&__short-bio {
+		font-size: 1.5rem;
+		padding: 0 .5rem;
+	}
+	&__buttons {
+		display: flex;
+		justify-content: space-evenly;
+		align-items: center;
+		gap: 2rem;
+		position: absolute;
+		z-index: 3;
+		bottom: -2rem;
+		left: 0;
+		width: 80%;
+		left: 50%;
+		transform: translate(-50%);
+	}
+	&__reject,
+	&__like {
+		@include m.button;
+		flex: 1;
+	}
+
+	&.active-dog-card {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: 100%;
+		max-height: 100%;
+		margin: 0;
+		padding: 0;
+
+		 .swiper {
+        width: 100%;
+        height: 100%;
+    }
+		
+
+		.dog-card__image {
+			filter: brightness(0.4);
+			transform: scale(1.05);
+		}
+		.dog-card__content {
+			opacity: 0;
+			pointer-events: none;
+		}
+		.dog-card__buttons {
+			opacity: 0;
+			pointer-events: none;
+		}
+		.dog-card__hero {
+			opacity: 1;
+			pointer-events: all;
+		}
+	}
+
+	&__hero {
+		position: absolute;
+		inset: 0;
+		z-index: 5;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		color: c.$fafik-white;
+		padding: 11rem 2.5rem;
+		overflow: hidden;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&__backward {
+		color: c.$fafik-white;
+		position: absolute;
+		right: 2.9rem;
+		top: 11rem;
+		font-size: 3rem;
+		cursor: pointer;
+		z-index: 10;
+	}
+	&__details-container {
+		flex-grow: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		width: 100%;
+		margin-bottom: auto;
+		overflow: hidden;
+	}
+	&__title {
+		font-size: 2.5rem;
+		flex-shrink: 0;
+	}
+	&-traits {
+		display: flex;
+		gap: 1rem;
+		margin-bottom: 1.5rem;
+		text-transform: uppercase;
+		flex-shrink: 0;
+	}
+	&__description {
+		font-size: 1.2rem;
+		line-height: 1.6;
+		flex-grow: 1;
+		overflow-y: auto;
+	}
+
+	&__get-walk {
+		@include m.button(5rem, 1.8rem);
+		align-self: center;
+		margin-top: 3rem;
+	}
+	&__content,
+	&__buttons,
+	&__hero {
+		transition:
+			opacity 0.4s ease,
+			visibility 0.4s ease,
+			transform 0.4s ease;
+	}
+
+	&--small {
+		width: 159px;
+		height: 193px;
+		overflow: hidden;
+
+		.dog-card__content {
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			padding: 0 0 1rem 1rem;
+
+			.dog-card__name {
+				font-size: 2.5rem;
+				font-weight: 400;
+			}
+		}
+	}
+}
+
+
+
+

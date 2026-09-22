@@ -1,0 +1,43 @@
+@use '../abstracts/colors' as c;
+.archive-shelter {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	flex-grow: 1;
+
+	&__page-title {
+		align-self: flex-start;
+		padding: 3rem 0 4rem 0;
+		font-weight: 400;
+		font-size: 23px;
+	}
+
+	&__cards-container {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1rem;
+	}
+}
+
+.shelter-card {
+	// display: flex;
+	// justify-content: center;
+	// align-items: center;
+	// width: 17.5rem;
+	// height: 9.5rem;
+	// background-color: c.$fafik-green;
+	// color: c.$fafik-yellow;
+	// font-size: 1.7rem;
+	width: 159px;
+	height: 193px;
+	overflow: hidden;
+	&__img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	&__title {
+		font-weight: 400;
+	}
+}

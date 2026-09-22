@@ -1,0 +1,12 @@
+.swiper {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	--swiper-pagination-bottom: auto;
+	--swiper-pagination-top: 1.5rem;
+	--swiper-pagination-bullet-size: 10px;
+	--swiper-pagination-color: #fff;
+	--swiper-pagination-bullet-inactive-color: #000;
+	--swiper-pagination-bullet-inactive-opacity: 0.4;
+	--swiper-pagination-bullet-opacity: 0.8;
+}

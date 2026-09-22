@@ -1,0 +1,14 @@
+@use './base/reset';
+@use './base/base';
+@use './pages/home';
+@use './layout/header';
+@use './components/modal';
+@use './components/dog-card';
+@use './components/pagination';
+@use './components/search-bar';
+@use './layout/footer';
+@use './pages/archive-dog';
+@use './pages/archive-shelter';
+@use './pages/how-it-works';
+@use './pages/single-shelter';
+@use './components/swiper';
