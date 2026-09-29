@@ -4,6 +4,7 @@ import { initFilters, updateActiveDot } from './modules/filtersModal.js'
 import { applyFilters } from './modules/filterLogic.js'
 import { newNotification } from './modules/notification.js'
 import { getDogs } from './modules/wpApi.js'
+import { getShelters } from './modules/wpApi.js'
 
 
 
@@ -53,6 +54,7 @@ async function init() {
 	try{
 
 		let dogs = await getDogs()
+		let shelters = await getShelters()
 
 	// swiper
 	cardContent.addEventListener('click', () => {
@@ -126,7 +128,7 @@ async function init() {
 		}
 
 		if (Object.values(savedFilters).some(val => val !== null && val !== '')) {
-			currentDogs = applyFilters(allDogsInContext, savedFilters)
+			currentDogs = applyFilters(allDogsInContext, savedFilters, shelters)
 		} else {
 			currentDogs = [...allDogsInContext]
 		}
@@ -142,7 +144,7 @@ async function init() {
 	}
 
 	function renderDog() {
-		const mode = localStorage.getItem('archiveMode')
+		const mode = localStorage.getItem('archiveMode') 
 		const dog = currentDogs[currentDogIndex]
 		if (!dog) {
 			showEndMessage(mode)
@@ -202,6 +204,7 @@ async function init() {
 			renderDog()
 		},
 		() => allDogsInContext,
+		() => shelters
 	)
 
 	// action Like/rejectDog

@@ -24,7 +24,7 @@ function getValidShelters(allShelters, filters) {
 	})
 }
 
-export function applyFilters(source, filters) {
+export function applyFilters(source, filters, allShelters) { 
 	if (!source || source.length === 0) return []
 	function matchFullText(item) {
 		const itemText = Object.values(item).join(' ').toLowerCase()
@@ -32,26 +32,28 @@ export function applyFilters(source, filters) {
 		return searchWords.length === 0 || searchWords.every(word => itemText.includes(word))
 	}
 
-	const validShelters = getValidShelters(shelters, filters)
-	const validSheltersIds = validShelters.map(shelter => shelter.id)
+	const validShelters = getValidShelters(allShelters, filters)
 
-	if (!source[0].hasOwnProperty('weight')) {
+	
+
+	if (source[0].type !== 'dog') {
+		const validSheltersIds = validShelters.map(shelter => shelter.id)
 		return source.filter(shelter => {
 			const matchLocation = validSheltersIds.includes(shelter.id)
 			const matchQuery = matchFullText(shelter)
 			return matchLocation && matchQuery
 		})
 	}
-
-	let filteredDogs = source.filter(dog => validSheltersIds.includes(dog.shelterId))
+	const validAuthorsIds = validShelters.map(shelter => shelter.author)
+	let filteredDogs = source.filter(dog => validAuthorsIds.includes(dog.author))
 
 	filteredDogs = filteredDogs.filter(dog => {
-		const matchSize = !filters.size || dog.size === filters.size
-		const matchGender = !filters.gender || dog.gender === filters.gender
-		const matchMinWeight = !filters.minWeight || dog.weight >= filters.minWeight
-		const matchMaxWeight = !filters.maxWeight || dog.weight <= filters.maxWeight
-		const matchMinAge = !filters.minAge || dog.age >= filters.minAge
-		const matchMaxAge = !filters.maxAge || dog.age <= filters.maxAge
+		const matchSize = !filters.size || dog.acf.size === filters.size
+		const matchGender = !filters.gender || dog.acf.gender === filters.gender
+		const matchMinWeight = !filters.minWeight || dog.acf.weight >= filters.minWeight
+		const matchMaxWeight = !filters.maxWeight || dog.acf.weight <= filters.maxWeight
+		const matchMinAge = !filters.minAge || dog.acf.age >= filters.minAge
+		const matchMaxAge = !filters.maxAge || dog.acf.age <= filters.maxAge
 		const matchQuery = matchFullText(dog)
 
 		return matchSize && matchGender && matchMinWeight && matchMaxWeight && matchMinAge && matchMaxAge && matchQuery

@@ -2,9 +2,12 @@
 
     <main class="main">
         <div class="shelter">
-            <h1 class="shelter__name">Schronisko: Nad Potokiem</h1>
+            <h1 class="shelter__name"><?php the_title()?></h1>
             <section class="shelter__hero-img">
-                <img class="shelter__img" src="./img/heroimg.png" alt="logo schroniska">
+                <?php
+                $heroImage = get_field('hero_image');
+                ?>
+                <img class="shelter__img" src="<?php echo esc_url($heroImage['url'])?>" alt="<?php esc_attr($heroImage['alt'])?>">
             </section>
             <section class="shelter__contact">
                 <h2 class="shelter__section-title">Skontaktuj się:</h2>
@@ -13,7 +16,7 @@
                         <div class="shelter__contact-item--icon"><i class="fa-solid fa-phone"></i></div>
                         <div class="shelter__contact-item--content-container">
                             <h3 class="contact-title">Telefon</h3>
-                            <p class="contact-content">+48 123 456 789</p>
+                            <p class="contact-content"><?php echo get_field('phone')?></p>
                         </div>
                         <div class="shelter__contact-item--arrow-more"><i class="fa-solid fa-angle-right"></i></div>
                     </a>
@@ -21,7 +24,7 @@
                         <div class="shelter__contact-item--icon"><i class="fa-solid fa-envelope"></i></div>
                         <div class="shelter__contact-item--content-container">
                             <h3 class="contact-title">Email</h3>
-                            <p class="contact-content">kontakt@nadpotokiem.pl</p>
+                            <p class="contact-content"><?php echo get_field('email')?></p>
                         </div>
                         <div class="shelter__contact-item--arrow-more"><i class="fa-solid fa-angle-right"></i></div>
                     </a>
@@ -29,7 +32,7 @@
                         <div class="shelter__contact-item--icon"><i class="fa-solid fa-globe"></i></div>
                         <div class="shelter__contact-item--content-container">
                             <h3 class="contact-title">Strona WWW</h3>
-                            <p class="contact-content">www.nadpotokiem.pl</p>
+                            <p class="contact-content"><?php echo get_field('website_url')?></p>
                         </div>
                         <div class="shelter__contact-item--arrow-more"><i class="fa-solid fa-angle-right"></i></div>
                     </a>
@@ -37,7 +40,17 @@
             </section>
 
             <section class="shelter__localization">
-                 <div id="map"></div>
+                <?php
+                    $location = get_field('location');
+                    if($location){?>
+                        <div id="map" class="acf-map" data-zoom="16">
+                            <div class="marker" data-lat="<?php echo esc_attr($location['lat']); ?>" data-lng="<?php echo esc_attr($location['lng']); ?>"></div>
+                        </div>
+                  <?php }
+                ?>
+                 <!-- <div id="map">
+
+                 </div> -->
             </section>
             <h2 class="shelter__section-title">Inne pieski schroniska:</h2>
             <div class="dog-cards-container">

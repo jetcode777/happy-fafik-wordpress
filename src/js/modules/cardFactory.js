@@ -10,7 +10,7 @@ export function createSmallCard(dog, onClickConfig = {}) {
 		if (onClickConfig.shelterId) {
 			localStorage.setItem('selectedShelterId', onClickConfig.shelterId)
 		}
-		window.location.href = 'single-dog.html'
+		window.location.href = fafikUrls.discoverDogs
 	})
 	let image
 	if (dog.images?.[0]) {
@@ -29,20 +29,20 @@ export function createSmallCard(dog, onClickConfig = {}) {
 
 	const dogName = document.createElement('h3')
 	dogName.classList.add('dog-card__name')
-	dogName.textContent = dog.name || 'Brak nazwy'
+	dogName.textContent = dog.title.rendered || 'Brak nazwy'
 
 	const ul = document.createElement('ul')
 	ul.classList.add('dog-card-traits')
 	;['size', 'gender'].forEach(trait => {
 		const li = document.createElement('li')
 		li.classList.add('dog-card__trait')
-		li.textContent = dog[trait] || '-'
+		li.textContent = dog.acf[trait] || '-'
 		ul.appendChild(li)
 	})
 
 	const weightLi = document.createElement('li')
 	weightLi.classList.add('dog-card__trait')
-	weightLi.textContent = dog.weight ? dog.weight + ' kg' : '-'
+	weightLi.textContent = dog.acf.weight ? dog.acf.weight + ' kg' : '-'
 	ul.appendChild(weightLi)
 
 	content.appendChild(dogName)

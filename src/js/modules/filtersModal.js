@@ -28,7 +28,7 @@ export function updateActiveDot() {
 	hasActiveFilters ? filtersDot.classList.add('is-active') : filtersDot.classList.remove('is-active')
 }
 
-export function initFilters(onFilter, currentSource) {
+export function initFilters(onFilter, currentSource, currentShelters) {
 	//pobieranie settings
 	const settingsBtn = document.querySelector('.header__btn--settings')
 	const closeSettings = document.querySelector('.modal-settings__control')
@@ -130,7 +130,7 @@ export function initFilters(onFilter, currentSource) {
 				console.error('Błąd odczytu localstorage', error)
 			}
 			savedFilters.query = query
-			const filteredDogs = applyFilters(currentSource(), savedFilters)
+			const filteredDogs = applyFilters(currentSource(), savedFilters, currentShelters()) 
 
 			onFilter(filteredDogs)
 		})
@@ -200,7 +200,7 @@ export function initFilters(onFilter, currentSource) {
 			}
 			saveFiltersToStorage(filters)
 			if (typeof onFilter === 'function' && typeof currentSource === 'function') {
-				const filteredDogs = applyFilters(currentSource(), filters)
+				const filteredDogs = applyFilters(currentSource(), filters, currentShelters())
 
 				onFilter(filteredDogs)
 			}

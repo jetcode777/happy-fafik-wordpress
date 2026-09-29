@@ -2,6 +2,8 @@ import { dogs } from './dogs.js'
 import { initFilters, updateActiveDot } from './modules/filtersModal.js'
 import { applyFilters } from './modules/filterLogic.js'
 import { createSmallCard } from './modules/cardFactory.js'
+import { getDogs } from './modules/wpApi.js'
+import { getShelters } from './modules/wpApi.js'
 
 const emptyCardsContainerInfo = document.querySelector('.archive-dog__empty-cards-container-info')
 const archiveDogContainer = document.querySelector('.archive-dog__cards-container')
@@ -10,7 +12,11 @@ const likedSelected = document.querySelector('.archive-dog__liked')
 
 const buttonsSwitch = document.querySelectorAll('.button-switch')
 
-function getDogsByMode() {
+async function init (){
+	const dogs = await getDogs()
+	const shelters = await getShelters()
+
+	function getDogsByMode() {
 	if (!likedSelected) return
 	const isLiked = likedSelected.classList.contains('selected')
 	const mode = isLiked ? 'liked' : 'rejected'
@@ -73,7 +79,7 @@ function renderArchive() {
 	}
 
 	const dogsToRender = Object.values(savedFilters).some(val => val !== null && val !== '')
-		? applyFilters(dogData.choosedTypeDogs, savedFilters)
+		? applyFilters(dogData.choosedTypeDogs, savedFilters, shelters)
 		: dogData.choosedTypeDogs
 
 	updateUI(dogsToRender, dogData.choosedTypeDogs, dogData.mode)
@@ -101,5 +107,11 @@ initFilters(
 		const data = getDogsByMode()
 		return data?.choosedTypeDogs ?? []
 	},
+	() => shelters
 )
+
+}
+
+
+init()
 updateActiveDot()

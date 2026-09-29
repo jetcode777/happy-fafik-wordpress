@@ -1,24 +1,39 @@
  <?php
 
  function fafik_files(){
+
+    wp_enqueue_script('googleMap', '//maps.googleapis.com/maps/api/js?key=AIzaSyDNWcPo_KTToirYeiKUhDlxWaawvSTlXQQ');
     wp_enqueue_style('fafik_style', get_theme_file_uri('/build/style-style.css'));
     wp_enqueue_script('font-awesome', 'https://kit.fontawesome.com/4f39d226e7.js');
     wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
     if(is_post_type_archive('dog')){
         wp_enqueue_script('fafik-archive-dog', get_theme_file_uri('/build/archive-dog.js'), array(), false, true);
+         wp_localize_script('fafik-archive-dog', 'fafikUrls', array(
+            'discoverDogs' => get_permalink(get_page_by_path('discover-dogs'))
+        ));
     }
     if(is_post_type_archive('shelter')){
         wp_enqueue_script('fafik-archive-shelter', get_theme_file_uri('/build/archive-shelter.js'), array(), false, true);
+         wp_localize_script('fafik-archive-shelter', 'fafikUrls', array(
+            'discoverDogs' => get_permalink(get_page_by_path('discover-dogs'))
+        ));
     }
     if(is_page('discover-dogs')){
         wp_enqueue_script('fafik-dog', get_theme_file_uri('/build/single-dog.js'),  array('swiper-cdn'), false, true);
         wp_enqueue_script('swiper-cdn', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js', array(), false, true);
         wp_enqueue_style('swiper-style', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css');
+       
 
     }
     if(is_singular('shelter')){
-        wp_enqueue_script('fafik-shleter', get_theme_file_uri('/build/single-shelter.js'), array(), false, true);
+        wp_enqueue_script('fafik-shelter', get_theme_file_uri('/build/single-shelter.js'), array(), false, true);
+        wp_localize_script('fafik-shelter', 'singleShelterData', array(
+            'id' => get_the_ID()
+        ));
+         wp_localize_script('fafik-shelter', 'fafikUrls', array(
+            'discoverDogs' => get_permalink(get_page_by_path('discover-dogs'))
+        ));
     }
     if(!is_page('discover-dogs')){
         wp_enqueue_script('notification', get_theme_file_uri('/build/notification.js'), array(), false, true);
@@ -71,5 +86,7 @@
  });
 
  acf_update_setting('rest_api_format', 'standard');
+
+
 
 

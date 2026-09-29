@@ -17,13 +17,14 @@ async function init() {
 
 				
 				const redirect = document.createElement('a')
-				redirect.href = './single-shelter.html'
+				redirect.href = shelter.link
+				// console.log(shelter.link + ' co za gówno');
 
 				const card = document.createElement('article')
 				card.classList.add('shelter-card')
 
 				card.addEventListener('click', () => {
-					localStorage.setItem('selectedShelterId', shelter.id)
+					localStorage.setItem('selectedShelterId', shelter.author)
 				})
 				if (shelter.acf.logo.sizes.small_cards) {
 					const cardInterior = document.createElement('img')
@@ -60,6 +61,7 @@ async function init() {
 		initFilters(
 			filteredShelters => renderShelters(filteredShelters),
 			() => shelters,
+			() => shelters
 		)
 		updateActiveDot()
 	} catch (error) {
