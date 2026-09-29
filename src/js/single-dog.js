@@ -5,6 +5,7 @@ import { applyFilters } from './modules/filterLogic.js'
 import { newNotification } from './modules/notification.js'
 import { getDogs } from './modules/wpApi.js'
 import { getShelters } from './modules/wpApi.js'
+import { getMedia } from './modules/wpApi.js'
 
 
 
@@ -143,7 +144,7 @@ async function init() {
 		}
 	}
 
-	function renderDog() {
+	async function renderDog() {
 		const mode = localStorage.getItem('archiveMode') 
 		const dog = currentDogs[currentDogIndex]
 		if (!dog) {
@@ -166,14 +167,18 @@ async function init() {
 
 		swiperWrapper.innerHTML = ''
 		const fragment = document.createDocumentFragment()
-		if (dog.images?.length > 0) {
-			dog.images.forEach(img => {
+
+		const images = await getMedia(dog.id)
+
+		if (images?.length > 0) {
+			images.forEach(img => {
 				const slide = document.createElement('div')
 				slide.classList.add('swiper-slide')
 				const image = document.createElement('img')
 				image.classList.add('dog-card__image')
-				image.src = img
-				image.alt = dog.name
+				
+				image.src = img.media_details.sizes['dog-discover']?.source_url || img.source_url
+				image.alt = dog.title.rendered
 
 				slide.appendChild(image)
 				fragment.appendChild(slide)

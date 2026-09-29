@@ -2,6 +2,7 @@
 import { initFilters, updateActiveDot } from './modules/filtersModal.js'
 import { applyFilters } from './modules/filterLogic.js'
 import { getShelters } from './modules/wpApi.js'
+import { getMedia } from './modules/wpApi.js'
 
 const sheltersContainer = document.querySelector('.archive-shelter__cards-container')
 
@@ -18,7 +19,6 @@ async function init() {
 				
 				const redirect = document.createElement('a')
 				redirect.href = shelter.link
-				// console.log(shelter.link + ' co za gówno');
 
 				const card = document.createElement('article')
 				card.classList.add('shelter-card')

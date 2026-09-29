@@ -1,4 +1,4 @@
-export function createSmallCard(dog, onClickConfig = {}) {
+export function createSmallCard(dog,images, onClickConfig = {}) {
 	const article = document.createElement('article')
 	article.classList.add('dog-card', 'dog-card--small')
 
@@ -13,11 +13,11 @@ export function createSmallCard(dog, onClickConfig = {}) {
 		window.location.href = fafikUrls.discoverDogs
 	})
 	let image
-	if (dog.images?.[0]) {
+	if (images?.[0]) {
 		image = document.createElement('img')
 		image.classList.add('dog-card__image')
-		image.src = dog.images[0]
-		image.alt = dog.name || 'Piesek'
+		image.src = images[0].media_details.sizes['dog-discover']?.source_url || images[0].source_url
+		image.alt = dog.title.rendered || 'Piesek'
 	} else {
 		image = document.createElement('div')
 		image.classList.add('dog-card__image')

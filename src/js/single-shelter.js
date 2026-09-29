@@ -3,7 +3,7 @@
 import { initFilters, updateActiveDot } from './modules/filtersModal.js'
 import { applyFilters } from './modules/filterLogic.js'
 import { createSmallCard } from './modules/cardFactory.js'
-import { getDogs } from './modules/wpApi.js'
+import { getDogs, getMedia } from './modules/wpApi.js'
 import { getShelters } from './modules/wpApi.js'
 
 // ---------------------------------------------
@@ -19,6 +19,7 @@ const dogCardsContainer = document.querySelector('.dog-cards-container')
 async function init() {
 	let shelters = await getShelters()
 	let dogs = await getDogs()
+	
 
 	const shelter = shelters.find(s => s.id === Number(singleShelterData.id))
 
@@ -29,35 +30,10 @@ async function init() {
 
 	const shelterDogs = dogs.filter(dog => dog.author === shelter.author)
 
-	// function shelterGenerator() {
-	// 	if (!shelterName || !shelterImageHero || shelterContactContents.length < 3 || shelterContactItems.length < 3) return
-	// 	shelterName.textContent = shelter.name
-	// 	shelterImageHero.src = shelter.heroURL
-	// 	shelterContactContents[0].textContent = shelter.phone
-	// 	shelterContactItems[0].href = 'tel:' + shelter.phone.replace(/[^\d+]/g, '')
-	// 	shelterContactContents[1].textContent = shelter.email
-	// 	shelterContactItems[1].href = 'mailto:' + shelter.email
-	// 	shelterContactContents[2].textContent = shelter.websiteURL
-	// 	shelterContactItems[2].href = shelter.websiteURL.startsWith('http')
-	// 		? shelter.websiteURL
-	// 		: 'https://' + shelter.websiteURL
-	// }
+	const promises = shelterDogs.map(dog =>getMedia(dog.id))
 
-	// function getMap() {
-	// 	const shelterLat = shelter.lat
-	// 	const shelterLong = shelter.lon
-	// 	const map = L.map('map').setView([shelterLat, shelterLong], 15)
-	// 	L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-	// 		maxZoom: 19,
-	// 		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-	// 	}).addTo(map)
-	// 	const marker = L.marker([shelterLat, shelterLong]).addTo(map)
-	// }
-	// getMap()
+	const imagesPerDog = await Promise.all(promises)
 
-	// ----------------------------------------------------------------------------
-
-	// ----------------------------------------------------------------------------
 
 	function renderShelterDogs(dogData) {
 		if (!dogCardsContainer) return
@@ -69,9 +45,9 @@ async function init() {
 			return
 		}
 		const smallCards = document.createDocumentFragment()
-		dogData.forEach(sdog => {
+		dogData.forEach((sdog, index )=> {
 			smallCards.appendChild(
-				createSmallCard(sdog, {
+				createSmallCard(sdog,imagesPerDog[index],  {
 					archiveMode: 'shelter',
 					shelterId: shelter.author,
 				}),
@@ -93,7 +69,6 @@ async function init() {
 	Object.values(savedFilters).some(val => val !== null && val !== '')
 		? renderShelterDogs(savedFiltersDogs)
 		: renderShelterDogs(shelterDogs)
-	// shelterGenerator()
 
 	initFilters(
 		filteredDogs => {
