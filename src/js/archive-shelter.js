@@ -53,7 +53,7 @@ async function init() {
 		}
 		let sheltersToRender
 		if (Object.values(savedFilters).some(val => val !== null && val !== '')) {
-			sheltersToRender = applyFilters(shelters, savedFilters)
+			sheltersToRender = applyFilters(shelters, savedFilters, shelters)
 		} else {
 			sheltersToRender = shelters
 		}

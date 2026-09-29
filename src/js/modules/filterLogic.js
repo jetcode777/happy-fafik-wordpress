@@ -1,15 +1,19 @@
 import { shelters } from '../shelters.js'
 import { calculateDistance, debounce, normalizeText } from './utils.js'
+import { getShelters } from './wpApi.js'
 
-function getValidShelters(allShelters, filters) {
+
+
+
+	function getValidShelters(allShelters, filters) {
 	if (!filters.userLatitude || !filters.userLongitude || filters.maxDistance === 'infinity') return allShelters
 
 	const maxDistance = Number(filters.maxDistance)
 
 	return allShelters.filter(shelter => {
 		if (maxDistance === 0) {
-			const shelterCity = normalizeText(shelter.city)
-			const shelterState = normalizeText(shelter.state)
+			const shelterCity = normalizeText(shelter.acf.location.city)
+			const shelterState = normalizeText(shelter.acf.location.state)
 			const userCity = normalizeText(filters.userCity)
 			const userState = normalizeText(filters.userState)
 
@@ -18,11 +22,14 @@ function getValidShelters(allShelters, filters) {
 
 			return matchingCity && matchingState
 		} else {
-			const distance = calculateDistance(filters.userLatitude, filters.userLongitude, shelter.lat, shelter.lon)
+			const distance = calculateDistance(filters.userLatitude, filters.userLongitude, shelter.acf.location.lat, shelter.acf.location.lng)
 			return distance <= maxDistance
 		}
 	})
 }
+
+
+
 
 export function applyFilters(source, filters, allShelters) { 
 	if (!source || source.length === 0) return []

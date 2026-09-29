@@ -6,28 +6,31 @@ export const userLocation = {
 }
 
 export function getLocation(labelElement, unlockBtn) {
-	navigator.geolocation.getCurrentPosition(p => {
-		userLocation.latitude = p.coords.latitude
-		userLocation.longitude = p.coords.longitude
+	navigator.geolocation.getCurrentPosition(
+		p => {
+			userLocation.latitude = p.coords.latitude
+			userLocation.longitude = p.coords.longitude
 
-		const URL = `https://photon.komoot.io/reverse?lat=${userLocation.latitude}&lon=${userLocation.longitude}`
+			const URL = `https://photon.komoot.io/reverse?lat=${userLocation.latitude}&lon=${userLocation.longitude}`
 
-		fetch(URL)
-			.then(res => {
-				if (!res.ok) throw new Error('Błąd przy odczycie lokalizacji')
-				return res.json() 
-			})
-			.then(data => {
-				if (data.features && data.features.length > 0) {
-					const props = data.features[0].properties
-					userLocation.city = props.city || props.town || props.village || props.name
-					userLocation.state = props.state || ''
-					labelElement.value = userLocation.city + (userLocation.state ? ', ' + userLocation.state : '')
-					unlockBtn()
-				}
-			})
-			.catch(err => console.error('Błąd połączenia z serwerem API:', err))
-	})
+			fetch(URL)
+				.then(res => {
+					if (!res.ok) throw new Error('Błąd przy odczycie lokalizacji')
+					return res.json()
+				})
+				.then(data => {
+					if (data.features && data.features.length > 0) {
+						const props = data.features[0].properties
+						userLocation.city = props.city || props.town || props.village || props.name
+						userLocation.state = props.state || ''
+						labelElement.value = userLocation.city + (userLocation.state ? ', ' + userLocation.state : '')
+						unlockBtn()
+					}
+				})
+				.catch(err => console.error('Błąd połączenia z serwerem API:', err))
+		},
+		error => console.error('błąd lokalizowania', error),
+	)
 }
 export function fetchSuggestions(query, listElement, inputElement) {
 	if (!query || query.trim() === '') {
@@ -46,7 +49,9 @@ export function fetchSuggestions(query, listElement, inputElement) {
 	userLocation.city = null
 	userLocation.state = null
 
-	const URL = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&osm_tag=place:city&osm_tag=place:town&osm_tag=place:village&limit=10`
+	const URL = `https://photon.komoot.io/api/?q=${encodeURIComponent(
+		query,
+	)}&osm_tag=place:city&osm_tag=place:town&osm_tag=place:village&limit=10`
 
 	fetch(URL)
 		.then(res => {
