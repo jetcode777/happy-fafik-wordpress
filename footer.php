@@ -18,6 +18,32 @@
         </section>
     </div>
 
+    <!-- =========================================== -->
+
+    <div class="modal modal-walk-request">
+        <section class="modal-walk-request__control">
+            <h3 class="modal-walk-request__title">Umów się na spacerek!</h3>
+            <button type="button" class="modal-walk-request__close" aria-label="Zamknij"><i class="fa-solid fa-x"></i></button>
+        </section>
+        <section class="modal-walk-request__content">
+            <form id="walk-request-form">
+                <input type="hidden" name="dog_id" id="walk-dog-id">
+                <section class="modal-walk-request__fields">
+                    <label for="walk-name">Jak masz na imię?</label>
+                    <input type="text" name="name" id="walk-name" maxlength="60" autocomplete="name" required>
+                    <label for="walk-email">Wprowadź swój adres email.</label>
+                    <input type="email" name="email" id="walk-email" autocomplete="email" required>
+                    <label for="walk-message">Wprowadź treść zapytania.</label>
+                    <textarea name="message" id="walk-message" maxlength="1000" required></textarea>
+                </section>
+                <section class="modal-walk-request__button">
+                    <button type="submit">Wyślij</button>
+                </section>
+            </form>
+        </section>
+    </div>
+    <!-- ================================================= -->
+
     <div class="modal modal-settings">
         <section class="modal-settings__control"><button class="modal-settings__close"><i
                     class="fa-solid fa-x"></i></button></section>
