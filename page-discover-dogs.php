@@ -70,7 +70,8 @@
                         Kontakt w sprawie adopcji: * ☎️ Telefon: [Twój numer telefonu]
 
                     </div>
-                    <a href="./single-shelter.html" class="dog-card__get-walk">Umów spacerek</a>
+                    <button type="button" class="dog-card__get-walk">Umów spacerek</button>
+                    <!-- <a href="./single-shelter.html" class="dog-card__get-walk">Umów spacerek</a> -->
                 </div>
         </article>
         <p class="single-dog-empty"></p>

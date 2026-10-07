@@ -6,6 +6,7 @@ import { newNotification } from './modules/notification.js'
 import { getDogs } from './modules/wpApi.js'
 import { getShelters } from './modules/wpApi.js'
 import { getMedia } from './modules/wpApi.js'
+import { getWalkModal } from './modules/walkRequest.js'
 
 
 
@@ -286,6 +287,7 @@ async function init() {
 	loadDogs()
 	renderDog()
 	updateActiveDot()
+	getWalkModal()
 
 		
 	} catch (error){

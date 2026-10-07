@@ -101,6 +101,8 @@
 	}
 }
 .modal-walk-request {
+	opacity: 0;
+	visibility: hidden;
 	position: absolute;
 	display: flex;
 	flex-direction: column;
@@ -152,7 +154,9 @@
 			border: 1px solid c.$fafik-dark-gray;
 			border-radius: 12px;
 			outline: none;
-			transition: border-color 0.2s, box-shadow 0.2s;
+			transition:
+				border-color 0.2s,
+				box-shadow 0.2s;
 			&:focus {
 				border-color: c.$fafik-green;
 				box-shadow: 0 0 0 3px rgba(80, 82, 33, 0.2);
