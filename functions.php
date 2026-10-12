@@ -1,5 +1,7 @@
  <?php
 
+ require get_theme_file_path('/inc/walk-request.php');
+
  function fafik_files(){
 
     wp_enqueue_script('googleMap', '//maps.googleapis.com/maps/api/js?key=AIzaSyDNWcPo_KTToirYeiKUhDlxWaawvSTlXQQ');
