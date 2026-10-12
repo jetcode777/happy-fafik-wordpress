@@ -44,6 +44,32 @@ function fafikHandleWalkRequest($data) {
             'status' => 404
         ));
     }
+
+    $dog_author = get_post_field('post_author', $dog_id);
+
+    $shelter = new WP_Query(array(
+        'post_type' => 'shelter',
+        'author' => $dog_author,
+        'posts_per_page' => 1,
+        'fields' => 'ids'
+
+    ));
+
+    if($shelter->have_posts()){
+        $shelter_id = $shelter->posts[0];
+        $shelter_email = get_field('email', $shelter_id);
+        if(!is_email($shelter_email)){
+            return new WP_Error('shelter_no_email', 'email schroniska jest niepoprawny', array(
+                'status' => 500
+            ));
+        }
+    }else{
+        return new WP_Error('shelter_not_found', 'nie znaleziono schroniska', array(
+            'status' => 404
+        ));
+    }
+
+
    
     return array(
     'dog_id' => $dog_id,
