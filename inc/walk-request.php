@@ -69,13 +69,24 @@ function fafikHandleWalkRequest($data) {
         ));
     }
 
+    $subject = 'Zapytanie o spacer z psem ' . get_the_title($dog_id);
+    $headers = array('Reply-To: ' . $email);
+    $full_message = 
+    "Imię: $name \n"
+    ."Email: $email \n\n"
+    .$message
+    ;
 
+    $sent = wp_mail($shelter_email, $subject, $full_message, $headers);
+
+    if(!$sent){
+        return new WP_Error('mail_not_send', 'wiadomość nie została wysłana', array(
+            'status' => 500
+        ));
+    }
    
     return array(
-    'dog_id' => $dog_id,
-    'name' => $name,
-    'email' => $email,
-    'message' => $message
+    "ok" => true
     );
     
  

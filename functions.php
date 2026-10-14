@@ -25,7 +25,9 @@
         wp_enqueue_script('fafik-dog', get_theme_file_uri('/build/single-dog.js'),  array('swiper-cdn'), false, true);
         wp_enqueue_script('swiper-cdn', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js', array(), false, true);
         wp_enqueue_style('swiper-style', 'https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css');
-       
+        wp_localize_script('fafik-dog', 'fafikWalk', array(
+            'url' => rest_url('fafik/v1/walk-request')
+        ));
 
     }
     if(is_singular('shelter')){
