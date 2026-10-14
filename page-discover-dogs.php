@@ -71,7 +71,6 @@
 
                     </div>
                     <button type="button" class="dog-card__get-walk">Umów spacerek</button>
-                    <!-- <a href="./single-shelter.html" class="dog-card__get-walk">Umów spacerek</a> -->
                 </div>
         </article>
         <p class="single-dog-empty"></p>

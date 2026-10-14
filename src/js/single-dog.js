@@ -287,7 +287,7 @@ async function init() {
 	loadDogs()
 	renderDog()
 	updateActiveDot()
-	getWalkModal()
+	getWalkModal(() => currentDogs[currentDogIndex])
 
 		
 	} catch (error){
