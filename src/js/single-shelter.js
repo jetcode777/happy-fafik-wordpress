@@ -19,7 +19,6 @@ const dogCardsContainer = document.querySelector('.dog-cards-container')
 async function init() {
 	let shelters = await getShelters()
 	let dogs = await getDogs()
-	
 
 	const shelter = shelters.find(s => s.id === Number(singleShelterData.id))
 
@@ -30,10 +29,14 @@ async function init() {
 
 	const shelterDogs = dogs.filter(dog => dog.author === shelter.author)
 
-	const promises = shelterDogs.map(dog =>getMedia(dog.id))
+	const promises = shelterDogs.map(dog => getMedia(dog.id))
 
 	const imagesPerDog = await Promise.all(promises)
 
+	const imagesById = {}
+	shelterDogs.forEach((dog, i) => {
+		imagesById[dog.id] = imagesPerDog[i]
+	})
 
 	function renderShelterDogs(dogData) {
 		if (!dogCardsContainer) return
@@ -45,9 +48,9 @@ async function init() {
 			return
 		}
 		const smallCards = document.createDocumentFragment()
-		dogData.forEach((sdog, index )=> {
+		dogData.forEach((sdog) => {
 			smallCards.appendChild(
-				createSmallCard(sdog,imagesPerDog[index],  {
+				createSmallCard(sdog, imagesById[sdog.id], {
 					archiveMode: 'shelter',
 					shelterId: shelter.author,
 				}),
@@ -75,7 +78,7 @@ async function init() {
 			renderShelterDogs(filteredDogs)
 		},
 		() => shelterDogs,
-		() => shelters
+		() => shelters,
 	)
 	updateActiveDot()
 }
@@ -101,7 +104,5 @@ function initMap() {
 }
 
 initMap()
-
-
 
 init()
