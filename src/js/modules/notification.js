@@ -7,23 +7,27 @@ const notificationsDot = document.querySelector('.new-notifications')
 if (!notificationModal || !notificationHolder || !closeNotification || !notificationBtn || !notificationsDot)
 	throw new Error('Brak elementów DOM')
 
-export function newNotification(title, content) {
+export function newNotification(title, content, disposable = false) {
 	if (!title || !content) return
 	let activeNotifications = []
-	let archiveNotifications = []
+	let disposableNotifications = []
 	try {
-		activeNotifications = JSON.parse(localStorage.getItem('notifications')) || []
-		archiveNotifications = JSON.parse(localStorage.getItem('archiveNotifications')) || []
+		disposableNotifications = JSON.parse(localStorage.getItem('disposableNotifications')) || []
 	} catch (error) {
 		console.error('Błąd odczytu localstorage', error)
 	}
 
-	const isAlreadyArchived = archiveNotifications.some(archive => archive.title === title && archive.content === content)
+	const isDisposable = disposableNotifications.some(
+		disposable => disposable.title === title && disposable.content === content,
+	)
 
-	const isCurrentlyActive = activeNotifications.some(active => active.title === title && active.content === content)
-
-	if (isAlreadyArchived || isCurrentlyActive) {
+	if (isDisposable) {
 		return
+	}
+	try {
+		activeNotifications = JSON.parse(localStorage.getItem('notifications')) || []
+	} catch (error) {
+		console.error('Błąd odczytu localstorage', error)
 	}
 
 	activeNotifications.push({
@@ -32,43 +36,19 @@ export function newNotification(title, content) {
 	})
 	localStorage.setItem('notifications', JSON.stringify(activeNotifications))
 	createNotification()
+
+	if (disposable) {
+		disposableNotifications.push({
+			title: title,
+			content: content,
+		})
+		localStorage.setItem('disposableNotifications', JSON.stringify(disposableNotifications))
+	}
+
+
 }
 
-// newNotification('jan', 'papiez')
-// newNotification('karol', 'wojtyla')
 
-function historyChecking() {
-	let activeNotifications = []
-	try {
-		activeNotifications = JSON.parse(localStorage.getItem('notifications')) || []
-	} catch (error) {
-		console.error('Błąd odczytu localstorage', error)
-	}
-
-	if (activeNotifications.length === 0) return
-	let archiveNotifications = []
-	try {
-		archiveNotifications = JSON.parse(localStorage.getItem('archiveNotifications')) || []
-	} catch (error) {
-		console.error('Błąd odczytu localstorage', error)
-	}
-	let hasChanges = false
-
-	activeNotifications.forEach(active => {
-		const alreadyExist = archiveNotifications.some(
-			archive => archive.title === active.title && archive.content === active.content,
-		)
-
-		if (!alreadyExist) {
-			archiveNotifications.push(active)
-			hasChanges = true
-		}
-	})
-	if (hasChanges) {
-		localStorage.setItem('archiveNotifications', JSON.stringify(archiveNotifications))
-	}
-	return hasChanges
-}
 
 function createNotification() {
 	let activeNotifications = []
@@ -77,7 +57,6 @@ function createNotification() {
 	} catch (error) {
 		console.error('Błąd odczytu localstorage', error)
 	}
-	historyChecking()
 	notificationHolder.innerHTML = ''
 
 	if (activeNotifications.length === 0) {

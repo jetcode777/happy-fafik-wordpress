@@ -269,6 +269,7 @@ async function init() {
 		newNotification(
 			'Polubiono pieska!',
 			'Polubione psy możesz przeglądać w archiwum psów (guzik z ikonką pieska na dole strony)',
+			true
 		)
 	})
 	rejectDog.addEventListener('click', () => handleAction('reject'))
