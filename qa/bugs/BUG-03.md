@@ -1,6 +1,6 @@
 # BUG-03: Po filtrze na stronie schroniska pies ma zdjęcie innego psa
 
-- **Status:** Otwarty
+- **Status:** Naprawiony, commit `e77d3da`, retest 2026-11-02
 - **Ważność:** Wysoka - Użytkownik widzi psa z niepoprawnym zdjęciem, co wprowadza użytkownika w błąd
 - **Powiązany przypadek:** IMG-03
 - **Środowisko:** Brave 1.97.56 (Chromium 155.0.8059.40), https://happy-fafik.local, commit 122591d
