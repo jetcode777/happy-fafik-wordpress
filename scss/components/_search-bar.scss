@@ -1,6 +1,8 @@
 @use '../abstracts/colors' as c;
 .search-bar {
-    position: relative;
+    position: fixed;
+	bottom: 5rem;
+	z-index: 1000;
 	padding-bottom: 2.2rem;
     display: flex;
     align-items: center;
