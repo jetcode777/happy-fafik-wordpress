@@ -21,7 +21,6 @@
 
             </div>
 
-
             <div class="dog-card__content">
                 <h1 class="dog-card__name">Pufek 4</h1>
                 <ul class="dog-card-traits">

@@ -1,20 +1,12 @@
-// import { shelters } from './shelters.js'
-// import { dogs } from './dogs.js'
 import { initFilters, updateActiveDot } from './modules/filtersModal.js'
 import { applyFilters } from './modules/filterLogic.js'
 import { createSmallCard } from './modules/cardFactory.js'
 import { getDogs, getMedia } from './modules/wpApi.js'
 import { getShelters } from './modules/wpApi.js'
 
-// ---------------------------------------------
 
-const shelterName = document.querySelector('.shelter__name')
-const shelterImageHero = document.querySelector('.shelter__img')
-const shelterContactContents = document.querySelectorAll('.contact-content')
-const shelterContactItems = document.querySelectorAll('.shelter__contact-item')
 const dogCardsContainer = document.querySelector('.dog-cards-container')
 
-// const selectedShelterId = Number(localStorage.getItem('selectedShelterId'))
 
 async function init() {
 	let shelters = await getShelters()

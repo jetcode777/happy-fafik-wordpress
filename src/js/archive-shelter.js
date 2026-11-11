@@ -1,8 +1,6 @@
-// import { shelters } from './shelters.js'
 import { initFilters, updateActiveDot } from './modules/filtersModal.js'
 import { applyFilters } from './modules/filterLogic.js'
 import { getShelters } from './modules/wpApi.js'
-import { getMedia } from './modules/wpApi.js'
 
 const sheltersContainer = document.querySelector('.archive-shelter__cards-container')
 

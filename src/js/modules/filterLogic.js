@@ -1,6 +1,4 @@
-import { shelters } from '../shelters.js'
-import { calculateDistance, debounce, normalizeText } from './utils.js'
-import { getShelters } from './wpApi.js'
+import { calculateDistance, normalizeText } from './utils.js'
 
 
 

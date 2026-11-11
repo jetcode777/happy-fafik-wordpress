@@ -1,5 +1,4 @@
 import { swiper, reinitSwiper } from './modules/swiper.js'
-// import { dogs } from './dogs.js'
 import { initFilters, updateActiveDot } from './modules/filtersModal.js'
 import { applyFilters } from './modules/filterLogic.js'
 import { newNotification } from './modules/notification.js'
@@ -28,7 +27,6 @@ const mainPageLink = document.querySelector('.footer__link--main')
 const likeDog = document.querySelector('.dog-card__like')
 const rejectDog = document.querySelector('.dog-card__reject')
 
-const getWalkButton = document.querySelector('.dog-card__get-walk')
 
 const emptySingleDog = document.querySelector('.single-dog-empty')
 

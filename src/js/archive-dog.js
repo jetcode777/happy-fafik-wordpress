@@ -1,4 +1,3 @@
-import { dogs } from './dogs.js'
 import { initFilters, updateActiveDot } from './modules/filtersModal.js'
 import { applyFilters } from './modules/filterLogic.js'
 import { createSmallCard } from './modules/cardFactory.js'
