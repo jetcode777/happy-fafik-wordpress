@@ -1,6 +1,7 @@
  <?php
 
  require get_theme_file_path('/inc/walk-request.php');
+ require get_theme_file_path('/inc/fafik-post-types.php');
 
  function fafik_files(){
 
