@@ -24,7 +24,7 @@ async function init() {
 				card.addEventListener('click', () => {
 					localStorage.setItem('selectedShelterId', shelter.author)
 				})
-				if (shelter.acf.logo.sizes.small_cards) {
+				if (shelter.acf.logo?.sizes?.small_cards) {
 					const cardInterior = document.createElement('img')
 					cardInterior.src = shelter.acf.logo.sizes.small_cards
 					cardInterior.classList.add('shelter-card__img')
