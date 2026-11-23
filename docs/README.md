@@ -4,6 +4,12 @@ Aplikacja ułatwiająca kontakt między osobami szukającymi psa a schroniskami,
 
 Główny widok, `discover-dogs`, jest wzorowany na aplikacjach randkowych: użytkownik przegląda psy i zapisuje je jako polubione albo odrzucone, czyta opisy i może napisać do schroniska, żeby poznać konkretnego psa. Archiwum pozwala wrócić do psów, które już przejrzał. Dostępne są też podstawowe informacje o schroniskach publikujących psy w aplikacji.
 
+## Demo
+
+<p align="center">
+  <img src="screenshots/demo.gif" alt="Demo aplikacji: przeglądanie psów, polubienie i odrzucenie, filtry, strona schroniska" width="300">
+</p>
+
 ## Zrzuty ekranu
 
 <p>
