@@ -1,5 +1,5 @@
 export function getDogs() {
-	const URL = 'https://happy-fafik.local/wp-json/wp/v2/dog'
+	const URL = '/wp-json/wp/v2/dog?per_page=100'
 
 	return fetch(URL).then(res => {
 		if (!res.ok) throw new Error('Błąd przy pobieraniu piesków z bazy danych')
@@ -8,7 +8,7 @@ export function getDogs() {
 }
 
 export function getShelters() {
-	const URL = 'https://happy-fafik.local/wp-json/wp/v2/shelter'
+	const URL = '/wp-json/wp/v2/shelter?per_page=100'
 
 	return fetch(URL).then(res => {
 		if (!res.ok) throw new Error('Błąd przy pobieraniu schronisk z bazy danych')
@@ -17,7 +17,7 @@ export function getShelters() {
 }
 
 export function getMedia(dogID) {
-	const URL = `https://happy-fafik.local/wp-json/wp/v2/media?parent=${dogID}`
+	const URL = `/wp-json/wp/v2/media?parent=${dogID}&per_page=100`
 
 	return fetch(URL).then(res => {
 		if (!res.ok) throw new Error('Błąd przy pobieraniu zdjęć z bazy danych')
