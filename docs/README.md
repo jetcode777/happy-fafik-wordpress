@@ -19,6 +19,15 @@ Główny widok, `discover-dogs`, jest wzorowany na aplikacjach randkowych: użyt
   <img src="screenshots/Screenshot%202026-11-18%20200927.png" alt="Archiwum polubionych psów" width="23%">
 </p>
 
+## Panel schroniska
+
+Schronisko loguje się na własne konto (rola `shelter`) i zarządza psami w panelu WordPressa. Widzi tylko swoje psy i ograniczone menu (Media, Dogs, Shelters, Profile). Dodając psa, wpisuje imię, uzupełnia pola ACF (wiek, opis, rozmiar, waga, płeć) i dołącza zdjęcia przyciskiem `Add Media`.
+
+<p>
+  <img src="screenshots/shelter-dogs-list.png" alt="Panel konta schroniska: lista własnych psów i ograniczone menu" width="48%">
+  <img src="screenshots/shelter-add-dog.png" alt="Panel konta schroniska: formularz dodawania psa z polami ACF i przyciskiem Add Media" width="48%">
+</p>
+
 ## Funkcje
 
 - przeglądanie dostępnych psów z galerią zdjęć,
@@ -53,7 +62,7 @@ Projekt był uruchamiany i testowany wyłącznie lokalnie (Local, WordPress 7.1.
 5. Utwórz dwie strony o adresach (slugach) `discover-dogs` i `how-it-works`. Motyw rozpoznaje je po slugu.
 6. W katalogu motywu zainstaluj zależności i zbuduj zasoby: `npm install`, a potem `npm run build`.
 7. Klucz Google Maps w `functions.php` jest ograniczony do domeny `happy-fafik.local`. Przy innej domenie podstaw własny klucz (włączone API: Maps JavaScript, Geocoding i Places (New)) w dwóch miejscach w `functions.php`.
-8. We wtyczce Members nadaj roli **Administrator** wszystkie uprawnienia typów `dog` i `shelter` (*Grant* przy każdym). Typy mają własne uprawnienia, więc bez tego w panelu nie pojawią się menu Dogs i Shelters.
+8. We wtyczce Members nadaj roli **Administrator** wszystkie uprawnienia typów `dog` i `shelter` (_Grant_ przy każdym). Typy mają własne uprawnienia, więc bez tego w panelu nie pojawią się menu Dogs i Shelters.
 9. We wtyczce Members utwórz rolę `shelter` i nadaj jej uprawnienia:
    - zakładka Media: `upload_files`,
    - zakładka Shelters: `edit_shelters`, `edit_published_shelters`,
