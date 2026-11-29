@@ -36,3 +36,14 @@ register_post_type('shelter', array(
 ));
 }
 add_action('init', 'fafik_post_types');
+
+add_filter('enter_title_here', 'fafik_custom_title', 10, 2);
+function fafik_custom_title($title, $post){
+    if('dog' === $post -> post_type){
+        return 'Dog name';
+    }
+    if('shelter' === $post -> post_type){
+        return 'Shelter name';
+    }
+    return $title;
+}
