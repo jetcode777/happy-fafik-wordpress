@@ -21,7 +21,7 @@ Główny widok, `discover-dogs`, jest wzorowany na aplikacjach randkowych: użyt
 
 ## Panel schroniska
 
-Schronisko loguje się na własne konto (rola `shelter`) i zarządza psami w panelu WordPressa. Widzi tylko swoje psy i ograniczone menu (Media, Dogs, Shelters, Profile). Dodając psa, wpisuje imię, uzupełnia pola ACF (wiek, opis, rozmiar, waga, płeć) i dołącza zdjęcia przyciskiem `Add Media`.
+Schronisko loguje się na własne konto (rola `shelter`) i zarządza w panelu WordPressa swoimi psami oraz własnym profilem (wpis schroniska z danymi kontaktowymi i adresem). Może edytować tylko swoje wpisy, a cudze opublikowane psy widzi na liście bez możliwości zmian. Menu ma ograniczone do Media, Dogs, Shelters i Profile. Dodając psa, wpisuje imię, uzupełnia pola ACF (wiek, opis, rozmiar, waga, płeć) i dołącza zdjęcia przyciskiem `Add Media`.
 
 <p>
   <img src="screenshots/shelter-dogs-list.png" alt="Panel konta schroniska: lista własnych psów i ograniczone menu" width="48%">
