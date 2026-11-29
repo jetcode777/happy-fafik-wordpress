@@ -16,7 +16,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": 0,
+            "default_value": "",
             "min": "",
             "max": "",
             "allow_in_bindings": 0,
@@ -39,7 +39,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "Short interview with dog",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -68,7 +68,7 @@
             "default_value": false,
             "return_format": "value",
             "multiple": 0,
-            "allow_null": 0,
+            "allow_null": 1,
             "allow_in_bindings": 0,
             "ui": 0,
             "ajax": 0,
@@ -120,7 +120,7 @@
             "default_value": false,
             "return_format": "value",
             "multiple": 0,
-            "allow_null": 0,
+            "allow_null": 1,
             "allow_in_bindings": 0,
             "ui": 0,
             "ajax": 0,
@@ -171,5 +171,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1794475881
+    "modified": 1795968902
 }
