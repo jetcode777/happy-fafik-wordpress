@@ -46,15 +46,19 @@ W folderze [`qa/`](../qa/README.md) udokumentowano ręczne przypadki testowe (UI
 
 Projekt był uruchamiany i testowany wyłącznie lokalnie (Local, WordPress 7.1.2, PHP 8.2).
 
-1. Przygotuj czystą instalację WordPressa (np. w Local) i zainstaluj wtyczki **Advanced Custom Fields** oraz **Members**. Do budowania zasobów potrzebny jest też Node.js.
+1. Przygotuj czystą instalację WordPressa w Local. Nazwij stronę `happy-fafik` (adres `happy-fafik.local`), bo do tej domeny jest ograniczony klucz Google Maps (patrz krok 7). Zainstaluj wtyczki **Advanced Custom Fields**, **Members** oraz **Classic Editor** (edytor wpisów z przyciskiem `Add Media`, którym dodaje się zdjęcia psów). Do budowania zasobów potrzebny jest też Node.js.
 2. W ustawieniach WordPressa ustaw bezpośrednie odnośniki na **Nazwa wpisu**. Aplikacja korzysta z adresów `/wp-json/...`, `/discover-dogs/` i `/how-it-works/`.
 3. Sklonuj repozytorium do `wp-content/themes/` i aktywuj motyw.
 4. W panelu przejdź do ACF → Field Groups i zsynchronizuj grupy pól (przycisk **Sync**, definicje są w `acf-json/`).
 5. Utwórz dwie strony o adresach (slugach) `discover-dogs` i `how-it-works`. Motyw rozpoznaje je po slugu.
 6. W katalogu motywu zainstaluj zależności i zbuduj zasoby: `npm install`, a potem `npm run build`.
 7. Klucz Google Maps w `functions.php` jest ograniczony do domeny `happy-fafik.local`. Przy innej domenie podstaw własny klucz (włączone API: Maps JavaScript, Geocoding i Places (New)) w dwóch miejscach w `functions.php`.
-8. Przypisz uprawnienia typów `dog` i `shelter` rolom (wtyczka Members), bo typy mają własne uprawnienia.
-9. Administrator tworzy konto użytkownika dla każdego schroniska, a następnie wpis schroniska z tym użytkownikiem jako autorem. Wpisy psów muszą mieć autora z tego samego konta. Dzięki temu schronisko ma dostęp do własnego profilu i może dodawać psy.
+8. We wtyczce Members nadaj roli **Administrator** wszystkie uprawnienia typów `dog` i `shelter` (*Grant* przy każdym). Typy mają własne uprawnienia, więc bez tego w panelu nie pojawią się menu Dogs i Shelters.
+9. We wtyczce Members utwórz rolę `shelter` i nadaj jej uprawnienia:
+   - zakładka Media: `upload_files`,
+   - zakładka Shelters: `edit_shelters`, `edit_published_shelters`,
+   - zakładka Dogs: `edit_dogs`, `edit_private_dogs`, `edit_published_dogs`, `publish_dogs`, `delete_dogs`, `delete_private_dogs`, `delete_published_dogs`.
+10. Administrator tworzy konto użytkownika z rolą `shelter` dla każdego schroniska, a następnie wpis schroniska z tym użytkownikiem jako autorem. Wpisy psów muszą mieć autora z tego samego konta. Zdjęcia psa dodaje się przyciskiem `Add Media` w edytorze wpisu, bo front wyświetla tylko zdjęcia przypięte do wpisu. Dzięki temu schronisko ma dostęp do własnego profilu i może dodawać psy.
 
 W Local wiadomości z formularza kontaktowego przechwytuje Mailpit.
 
