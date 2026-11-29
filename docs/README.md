@@ -67,7 +67,7 @@ Projekt był uruchamiany i testowany wyłącznie lokalnie (Local, WordPress 7.1.
    - zakładka Media: `upload_files`,
    - zakładka Shelters: `edit_shelters`, `edit_published_shelters`,
    - zakładka Dogs: `edit_dogs`, `edit_private_dogs`, `edit_published_dogs`, `publish_dogs`, `delete_dogs`, `delete_private_dogs`, `delete_published_dogs`.
-10. Administrator tworzy konto użytkownika z rolą `shelter` dla każdego schroniska, a następnie wpis schroniska z tym użytkownikiem jako autorem. Wpisy psów muszą mieć autora z tego samego konta. Zdjęcia psa dodaje się przyciskiem `Add Media` w edytorze wpisu, bo front wyświetla tylko zdjęcia przypięte do wpisu. Dzięki temu schronisko ma dostęp do własnego profilu i może dodawać psy.
+10. Administrator tworzy konto użytkownika z rolą `shelter` dla każdego schroniska, a następnie wpis schroniska z tym użytkownikiem jako autorem. Rola `shelter` pozwala tylko na edycję własnego, już opublikowanego wpisu schroniska, a nie na publikowanie nowych, dlatego wpis zakłada administrator. Po autorze front łączy schronisko z jego psami. Psy dodaje już samo schronisko (autorem zostaje wtedy automatycznie), a jeśli robi to administrator, musi ustawić autora na konto schroniska.
 
 W Local wiadomości z formularza kontaktowego przechwytuje Mailpit.
 
