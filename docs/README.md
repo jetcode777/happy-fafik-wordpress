@@ -82,4 +82,4 @@ W Local wiadomości z formularza kontaktowego przechwytuje Mailpit.
 
 ## Plany
 
-Usunięcie znanych problemów, a następnie przepisanie frontu w Reakcie i przeniesienie backendu na własne API.
+Usunięcie znanych problemów, a następnie przepisanie frontu z użyciem biblioteki React i przeniesienie backendu na własne API.
