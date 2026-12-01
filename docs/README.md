@@ -49,7 +49,7 @@ Aplikacja nie ma kont użytkowników. Polubione i odrzucone psy, filtry oraz pow
 
 ## Testy
 
-W folderze [`qa/`](../qa/README.md) udokumentowano ręczne przypadki testowe (UI i API), wyniki przebiegów oraz zgłoszone błędy z dowodami. Pełny przebieg obejmował 52 przypadki i wykrył 4 błędy: 2 naprawione i zretestowane (BUG-03, BUG-04) oraz 2 otwarte o niskiej ważności (BUG-01, BUG-02). Każdy wynik jest powiązany z wersją kodu (commitem). Szczegółowy opis zawartości folderu: [`qa/README.md`](../qa/README.md).
+W folderze [`qa/`](../qa/) udokumentowano ręczne przypadki testowe (UI i API), wyniki przebiegów oraz zgłoszone błędy z dowodami. Pełny przebieg obejmował 52 przypadki i wykrył 4 błędy: 2 naprawione i zretestowane (BUG-03, BUG-04) oraz 2 otwarte o niskiej ważności (BUG-01, BUG-02). Każdy wynik jest powiązany z wersją kodu (commitem). Szczegółowy opis zawartości folderu: [`qa/README.md`](../qa/README.md).
 
 ## Jak uruchomić
 
